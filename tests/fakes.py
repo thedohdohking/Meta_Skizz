@@ -21,7 +21,15 @@ def fake_nmap_module(hosts: dict):
             return self._data.get("state", "up")
 
         def hostnames(self):
-            return self._data.get("hostnames", [])
+            # Mirror python-nmap: entries are dicts like {"name": ..., "type": ...}.
+            # Accept plain strings in test data for readability.
+            out = []
+            for entry in self._data.get("hostnames", []):
+                if isinstance(entry, dict):
+                    out.append(entry)
+                else:
+                    out.append({"name": str(entry), "type": ""})
+            return out
 
         def all_protocols(self):
             return list(self._data.get("protocols", {}).keys())
@@ -101,7 +109,8 @@ def fake_msfrpc_module(login_ok=True, version="6.4.0", module_present=True,
             if method == "core.version":
                 return {"version": version}
             if method == "module.exploits":
-                return {"exploits": ["exploit/linux/ftp/vsftpd_234_backdoor"] if module_present else []}
+                # Newer msfrpcd builds use the "modules" key.
+                return {"modules": ["exploit/linux/ftp/vsftpd_234_backdoor"] if module_present else []}
             if method == "module.info":
                 return {"name": "x", "fullname": "x"} if module_present else {"error": True}
             if method == "module.execute":

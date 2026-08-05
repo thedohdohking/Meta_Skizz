@@ -19,26 +19,54 @@ against a target you specify:
 - Python 3.9+
 - [Nmap](https://nmap.org/) installed on the host running the scanner
 - [Metasploit Framework](https://www.metasploit.com/) with the RPC server running
-- Python libraries (see [requirements.txt](requirements.txt)):
+- Python libraries (see [requirements.txt](requirements.txt)). Install into a
+  virtualenv (recommended):
 
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
+
+Then run the CLI with `./.venv/bin/python -m pentest_framework ...` (or activate
+`.venv` first). The framework supports the maintained
+[`pymetasploit3`](https://github.com/DanMcInerney/pymetasploit3) RPC client; the
+legacy `msfrpc` package is unmaintained and no longer on PyPI.
 
 ### Start the Metasploit RPC server
 
 ```bash
-# One-shot daemon (listens on 127.0.0.1:55553):
-msfrpcd -P <password> -f -a 127.0.0.1
+# One-shot daemon (listens on 127.0.0.1:55553, user 'msf'):
+msfrpcd -P <password> -U msf -a 127.0.0.1 -S
 
 # Or, inside msfconsole:
 msfconsole
 msf > load msgrpc Pass=<password>
 ```
 
+`msfrpcd` enables TLS by default, while the default config has `"ssl": false`
+— the `-S` flag disables TLS to match. If you prefer TLS, start `msfrpcd`
+without `-S` and run the CLI with `--msf-ssl` (or set `"ssl": true` in the
+config). Pass the same password to the CLI with `--msf-pass <password>`.
+
 ---
 
 ## Quick start
+
+### One command: `./start.sh <target>`
+
+Starts the Metasploit RPC daemon if it isn't already running, waits for it to
+listen, then runs the assessment — the full pipeline in one shot:
+
+```bash
+./start.sh 10.0.0.5
+./start.sh scanme.example.org --no-exploits
+MSF_PASS=s3cr3t ./start.sh 10.0.0.5 --yes
+```
+
+(`MSF_PASS` must match the password the daemon was started with. Other
+options: `MSF_HOST`, `MSF_PORT`, `MSF_USER`, `RPC_WAIT`, `MSF_SSL=1`.)
+
+### Manual
 
 ```bash
 # Full assessment (scan -> exploit -> report). The CLI asks you to confirm authorization.

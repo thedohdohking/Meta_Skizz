@@ -1,5 +1,8 @@
 # Python bindings for Nmap (used by the scanner)
 python-nmap>=0.7.1
 
-# Rapid7's official Metasploit RPC client (used by the exploitation engine)
-msfrpc>=0.1.0
+# Maintained Metasploit RPC client (used by the exploitation engine).
+# The legacy 'msfrpc' package is unmaintained and was removed from PyPI;
+# pymetasploit3 is its modern replacement. The framework also keeps a
+# fallback to the legacy 'msfrpc' client if you have it installed.
+pymetasploit3>=1.0.6

@@ -101,6 +101,14 @@ class MetasploitClientTest(unittest.TestCase):
         # Exactly one snapshot call; no session polling loop for auxiliary modules.
         self.assertEqual(state["session_list_calls"], 1)
 
+    def test_list_exploits_reads_modules_key(self):
+        fake, _ = fake_msfrpc_module(module_present=True)
+        with patch.dict(sys.modules, {"msfrpc": fake}):
+            client = MetasploitClient(MSF)
+            client.connect()
+            exploits = client.list_exploits()
+        self.assertEqual(exploits, {"exploit/linux/ftp/vsftpd_234_backdoor"})
+
     def test_rpc_error_is_translated(self):
         fake, _ = fake_msfrpc_module(fail_execute=True)
         with patch.dict(sys.modules, {"msfrpc": fake}):
