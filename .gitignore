@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Generated artifacts
+reports/
+logs/
+
+# Local config secrets (if you commit a real config, never commit passwords)
+config/local.json
+
+# Freebuff app internal data
+.freebuff/
+
+# OS
+.DS_Store

@@ -1,0 +1,5 @@
+# Python bindings for Nmap (used by the scanner)
+python-nmap>=0.7.1
+
+# Rapid7's official Metasploit RPC client (used by the exploitation engine)
+msfrpc>=0.1.0

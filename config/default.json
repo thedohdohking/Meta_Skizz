@@ -1,0 +1,35 @@
+{
+  "scan": {
+    "arguments": "-sV -Pn --version-light -T4",
+    "vuln_scripts": true,
+    "timeout_seconds": 300
+  },
+  "metasploit": {
+    "rpc_host": "127.0.0.1",
+    "rpc_port": 55553,
+    "user": "msf",
+    "password": "",
+    "ssl": false,
+    "callback_host": "127.0.0.1",
+    "callback_port": 4444,
+    "payload": "meterpreter/reverse_tcp",
+    "module_timeout_seconds": 120,
+    "session_wait_seconds": 45
+  },
+  "exploitation": {
+    "enabled": true,
+    "max_parallel": 3,
+    "allow_auxiliary": false,
+    "custom_mapping_file": ""
+  },
+  "report": {
+    "output_dir": "reports",
+    "formats": ["html", "json", "markdown"],
+    "company_name": "Security Assessment",
+    "pentester": "Automated Framework"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/pentest.log"
+  }
+}
