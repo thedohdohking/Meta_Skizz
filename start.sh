@@ -29,7 +29,7 @@ cd "$(dirname "$0")"
 MSF_HOST="${MSF_HOST:-127.0.0.1}"
 MSF_PORT="${MSF_PORT:-55553}"
 MSF_USER="${MSF_USER:-msf}"
-MSF_PASS="${MSF_PASS:-msf}"
+MSF_PASS="${MSF_PASS:-}"
 RPC_WAIT="${RPC_WAIT:-90}"
 PYTHON="${PYTHON:-.venv/bin/python}"
 
@@ -49,6 +49,12 @@ if [[ $# -lt 1 ]]; then
     usage
     exit 1
 fi
+
+if [[ -z "$MSF_PASS" ]]; then
+    echo "error: set MSF_PASS to a non-empty Metasploit RPC password." >&2
+    exit 1
+fi
+
 TARGET="$1"
 shift
 

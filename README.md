@@ -63,7 +63,7 @@ listen, then runs the assessment — the full pipeline in one shot:
 MSF_PASS=s3cr3t ./start.sh 10.0.0.5 --yes
 ```
 
-(`MSF_PASS` must match the password the daemon was started with. Other
+(`MSF_PASS` is required and must match the password the daemon was started with; the runner no longer uses a weak built-in default. Other
 options: `MSF_HOST`, `MSF_PORT`, `MSF_USER`, `RPC_WAIT`, `MSF_SSL=1`.)
 
 ### Manual
